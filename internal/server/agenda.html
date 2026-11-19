@@ -40,6 +40,13 @@ details.e summary::-webkit-details-marker { display: none; }
 .st-TODO { background: #1a2e1a; color: var(--green); }
 .st-WAIT { background: #2e2a1a; color: var(--yellow); }
 .title { flex: 1; min-width: 0; }
+details.e summary.with-parent { padding-top: 22px; }
+.with-parent .title { position: relative; }
+.parent-title {
+  position: absolute; left: 0; right: 0; bottom: 100%;
+  color: var(--muted); font-size: 11px; line-height: 16px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
 .tag { font-size: 10px; color: var(--muted); background: var(--surface); padding: 1px 5px; border-radius: 2px; text-decoration: none; }
 .tag:hover { color: var(--accent); }
 .meta { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -183,11 +190,11 @@ pre.body .cbx.on { color: var(--muted); text-decoration: line-through; }
     {{if .Entries}}{{$type := .Type}}
     {{range .Entries}}
     <details class="e{{if eq $type "overdue"}} overdue-e{{end}}">
-      <summary>
+      <summary{{if .Parent}} class="with-parent"{{end}}>
         <button class="cb" data-file="{{.File}}" data-line="{{.Line}}">&nbsp;</button>
         {{if .State}}<span class="st st-{{.State}}">{{.State}}</span>{{end}}
         {{if .Children}}<span class="tree-arrow">&#9656;</span>{{end}}
-        <span class="title">{{.Title}}{{if .IsDeadline}}<span class="dl">DL</span>{{end}}</span>
+        <span class="title">{{with .Parent}}<span class="parent-title">{{.Title}}</span>{{end}}{{.Title}}{{if .IsDeadline}}<span class="dl">DL</span>{{end}}</span>
         {{range .Tags}}<a class="tag" href="/tag/{{.}}" onclick="event.stopPropagation()">{{.}}</a>{{end}}
         {{if ne $type "today"}}<span class="meta">{{.DateLabel}}</span>{{end}}
         {{with .TimeLabel}}<span class="meta">{{.}}</span>{{end}}
