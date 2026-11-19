@@ -45,7 +45,7 @@ func Build(entries []*org.Entry, now time.Time) []Group {
 	}
 
 	for _, e := range entries {
-		if e.Parent != nil || e.IsDone {
+		if e.IsDone || hiddenByAncestor(e) {
 			continue
 		}
 		var ts *org.Timestamp
@@ -114,4 +114,13 @@ func Build(entries []*org.Entry, now time.Time) []Group {
 		groups = append(groups, Group{Label: "Later", Type: "later", Entries: *buckets["later"]})
 	}
 	return groups
+}
+
+func hiddenByAncestor(e *org.Entry) bool {
+	for parent := e.Parent; parent != nil; parent = parent.Parent {
+		if parent.IsDone || parent.Scheduled != nil || parent.Deadline != nil {
+			return true
+		}
+	}
+	return false
 }

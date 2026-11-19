@@ -197,7 +197,7 @@ pre.body .cbx.on { color: var(--muted); text-decoration: line-through; }
       <div class="detail">
         {{with .Scheduled}}<div class="dline"><span class="dk">S</span> {{.}}</div>{{end}}
         {{with .Deadline}}<div class="dline"><span class="dk">D</span> {{.}}</div>{{end}}
-        <div class="dline"><span class="dk">@</span> {{.File}}:{{.Line}} <a href="/edit/{{.File}}/{{.Line}}" style="color:var(--accent);text-decoration:none;margin-left:8px">edit</a><button class="toinbox" data-file="{{.File}}" data-line="{{.Line}}">&#8617; inbox</button></div>
+        <div class="dline"><span class="dk">@</span> {{.File}}:{{.Line}} <a href="/edit/{{.File}}/{{.Line}}" style="color:var(--accent);text-decoration:none;margin-left:8px">edit</a>{{if not .Parent}}<button class="toinbox" data-file="{{.File}}" data-line="{{.Line}}">&#8617; inbox</button>{{end}}</div>
         {{if .Body}}<pre class="body" data-file="{{.File}}" data-line="{{.Line}}">{{.Body}}</pre>{{end}}
       </div>
       {{template "children" .Entry}}
